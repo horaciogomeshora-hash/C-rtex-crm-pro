@@ -1,0 +1,65 @@
+{
+  "entities": {
+    "user": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] }
+      },
+      "required": ["uid", "email"]
+    },
+    "deal": {
+      "title": "Deal",
+      "description": "Sales deal information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "company": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "value": { "type": "number" },
+        "stage": { "type": "string" },
+        "salesperson": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "customFields": { "type": "object" }
+      },
+      "required": ["id", "title", "company", "value", "stage", "ownerId"]
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Customer contact information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "role": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "ownerId"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User profiles"
+    },
+    "deals/{dealId}": {
+      "schema": "deal",
+      "description": "Sales deals"
+    },
+    "contacts/{contactId}": {
+      "schema": "contact",
+      "description": "Customer contacts"
+    }
+  }
+}
